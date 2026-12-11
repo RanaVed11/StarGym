@@ -1,0 +1,65 @@
+# Default profile = MySQL. Secrets come from environment variables (never commit them).
+# Zero-setup option: run with the "dev" profile (in-memory H2 database).
+spring:
+  application:
+    name: stargym
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/stargym?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # 'update' is fine for learning/dev. For production use Flyway migrations + 'validate'.
+      ddl-auto: ${DDL_AUTO:update}
+    properties:
+      hibernate.jdbc.time_zone: Asia/Kolkata
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}            # REQUIRED, at least 32 characters
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:480}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+  upload-dir: ${UPLOAD_DIR:uploads}
+  login:
+    max-failures: 5
+    window-minutes: 15
+  owner:                              # first owner, created only if no owner exists yet (passwordless)
+    email: ${OWNER_EMAIL:}            # REQUIRED on first start
+    full-name: ${OWNER_NAME:Gym Owner}
+  otp:
+    dev-echo: ${OTP_DEV_ECHO:false}   # true = API returns the code (local demo only; NEVER in production)
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    from: ${MAIL_FROM:no-reply@stargym.local}
+  razorpay:                           # optional: automatic UPI payment verification
+    key-id: ${RAZORPAY_KEY_ID:}
+    key-secret: ${RAZORPAY_KEY_SECRET:}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+  metrics-public: ${METRICS_PUBLIC:false}   # true ONLY on a private network so Prometheus can scrape
+  seed-demo-data: ${SEED_DEMO_DATA:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: never

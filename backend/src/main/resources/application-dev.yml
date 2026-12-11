@@ -1,0 +1,18 @@
+# DEV profile: H2 database saved in a FILE (backend/data/), so data stays after you stop and start again.
+# Local development ONLY. For real use, run with MySQL (see README, Option B).
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/stargym;MODE=MySQL
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
+  owner:
+    email: ${OWNER_EMAIL:owner@stargym.local}
+  otp:
+    dev-echo: true                    # shows the code on screen so you can demo without an SMTP server
+  seed-demo-data: true

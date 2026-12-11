@@ -1,0 +1,72 @@
+/* Landing page, auth extras and member area. Uses the same tokens as the rest of the app. */
+.lp { background: var(--color-bg); color: var(--color-text); }
+.lp-nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--space-5); padding: 12px var(--space-6); background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+.lp-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: inherit; text-decoration: none; }
+.lp-links { display: flex; gap: var(--space-5); margin-left: auto; }
+.lp-links a { color: var(--color-text-muted); text-decoration: none; font-weight: 500; }
+.lp-links a:hover { color: var(--color-primary); }
+.lp-cta { display: flex; gap: var(--space-2); }
+.lp-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-6); align-items: center; padding: var(--space-7) var(--space-6); max-width: 1200px; margin: 0 auto; }
+.lp-eyebrow { color: var(--color-primary); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: var(--fs-sm); margin: 0 0 var(--space-2); }
+.lp-hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.08; margin: 0 0 var(--space-4); letter-spacing: -0.02em; }
+.lp-lead { font-size: var(--fs-lg); color: var(--color-text-muted); max-width: 34rem; }
+.lp-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-5); }
+.btn-lg { padding: 14px 24px; font-size: 1rem; }
+.lp-hero-img { min-height: 360px; border-radius: 20px; background: url('/images/hero.jpg') center/cover no-repeat, linear-gradient(135deg, #0f766e, #134e4a 60%, #f97316); box-shadow: 0 20px 40px rgba(17, 24, 39, .15); }
+.lp-section { max-width: 1200px; margin: 0 auto; padding: var(--space-7) var(--space-6); }
+.lp-section h2 { font-size: 1.75rem; margin: 0 0 var(--space-5); }
+.lp-alt { max-width: none; background: var(--color-surface); padding-inline: max(var(--space-6), calc((100% - 1200px) / 2)); }
+.lp-prose { max-width: 46rem; font-size: var(--fs-lg); color: var(--color-text-muted); line-height: 1.6; }
+.lp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); }
+.lp-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); transition: transform .2s, box-shadow .2s; }
+.lp-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(17, 24, 39, .08); }
+.lp-card h3 { margin: 0; font-size: 1.05rem; }
+.lp-card p { margin: 0; color: var(--color-text-muted); }
+.lp-price { font-size: 1.75rem; font-weight: 700; color: var(--color-text) !important; }
+.lp-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+.lp-tile { margin: 0; min-height: 200px; border-radius: 14px; display: flex; align-items: flex-end; overflow: hidden; background-size: cover; background-position: center; transition: transform .25s; }
+.lp-tile:hover { transform: scale(1.02); }
+.lp-tile figcaption { width: 100%; padding: 12px 14px; color: #fff; font-weight: 600; background: linear-gradient(transparent, rgba(0, 0, 0, .65)); }
+.lp-tile-1 { background-image: url('/images/gallery-1.jpg'), linear-gradient(135deg, #0f766e, #115e59); }
+.lp-tile-2 { background-image: url('/images/gallery-2.jpg'), linear-gradient(135deg, #1f2937, #374151); }
+.lp-tile-3 { background-image: url('/images/gallery-3.jpg'), linear-gradient(135deg, #f97316, #c2410c); }
+.lp-tile-4 { background-image: url('/images/gallery-4.jpg'), linear-gradient(135deg, #0e7490, #155e75); }
+.lp-tile-5 { background-image: url('/images/gallery-5.jpg'), linear-gradient(135deg, #4d7c0f, #3f6212); }
+.lp-tile-6 { background-image: url('/images/gallery-6.jpg'), linear-gradient(135deg, #7c3aed, #5b21b6); }
+.lp-note { margin-top: var(--space-3); }
+.lp-contact { font-style: normal; display: grid; gap: var(--space-1); font-size: var(--fs-lg); }
+.lp-contact p { margin: 0; }
+.lp-footer { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; justify-content: space-between; padding: var(--space-5) var(--space-6); background: #111827; color: #e5e7eb; }
+.lp-footer a { color: #e5e7eb; margin-right: var(--space-4); }
+.lp-btn-light { background: transparent; }
+@media (max-width: 800px) {
+  .lp-hero { grid-template-columns: 1fr; padding: var(--space-5) var(--space-4); }
+  .lp-links { display: none; }
+  .lp-nav { padding: 10px var(--space-4); }
+  .lp-section { padding: var(--space-6) var(--space-4); }
+  .lp-gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .lp-card, .lp-tile { transition: none; } }
+
+/* auth extras */
+.login-card.wide { max-width: 640px; width: 100%; }
+.center { text-align: center; }
+.choice { border: 1px solid var(--color-border); border-radius: 10px; padding: var(--space-3) var(--space-4); display: grid; gap: var(--space-2); margin: 0; }
+.choice legend { font-weight: 600; padding: 0 6px; }
+.choice.full { grid-column: 1 / -1; }
+.brand { color: inherit; text-decoration: none; }
+
+/* member area */
+.m-app { min-height: 100vh; background: var(--color-bg); }
+.m-top { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: 10px var(--space-5); background: var(--color-surface); border-bottom: 1px solid var(--color-border); position: sticky; top: 0; z-index: 5; }
+.m-nav { display: flex; gap: var(--space-1); flex-wrap: wrap; }
+.m-link { padding: 8px 12px; border-radius: 8px; color: var(--color-text-muted); text-decoration: none; font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
+.m-link:hover { background: var(--color-primary-soft); }
+.m-link.active { background: var(--color-primary-soft); color: var(--color-primary-hover); font-weight: 600; }
+.m-badge { background: var(--color-error); color: #fff; border-radius: 999px; font-size: 11px; padding: 1px 7px; }
+.m-user { color: var(--color-text-muted); }
+.m-main { max-width: 1100px; margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-7); display: grid; gap: var(--space-4); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); }
+.notif-page { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.notif-page .notif-item { width: 100%; text-align: left; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 10px; padding: var(--space-3) var(--space-4); }

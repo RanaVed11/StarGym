@@ -1,0 +1,14 @@
+{
+  "info": { "name": "StarGym", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [ { "key": "base", "value": "http://localhost:8080/api" }, { "key": "token", "value": "" } ],
+  "item": [
+    { "name": "1. Request OTP (owner)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/auth/otp/request", "body": { "mode": "raw", "raw": "{\"email\":\"owner@stargym.local\"}" } } },
+    { "name": "2. Verify OTP -> copy token to {{token}}", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/auth/otp/verify", "body": { "mode": "raw", "raw": "{\"email\":\"owner@stargym.local\",\"code\":\"123456\"}" } } },
+    { "name": "Public plans", "request": { "method": "GET", "url": "{{base}}/public/plans" } },
+    { "name": "Register start", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/public/register/start", "body": { "mode": "raw", "raw": "{\"fullName\":\"Test User\",\"email\":\"test@example.com\",\"phone\":\"9876543210\",\"personalTrainerRequired\":false}" } } },
+    { "name": "Owner dashboard", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base}}/dashboard/owner" } },
+    { "name": "Members", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base}}/members" } },
+    { "name": "Member dashboard (member token)", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base}}/me/dashboard" } },
+    { "name": "Trainers", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base}}/trainers" } }
+  ]
+}
